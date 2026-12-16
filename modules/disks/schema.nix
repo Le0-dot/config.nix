@@ -15,7 +15,7 @@ in
 
   den.policies.host-to-disks =
     { host, ... }:
-    map (disk: den.lib.policy.resolve.shared { inherit disk; }) (lib.attrValues host.disks);
+    map (disk: den.lib.policy.resolve { inherit disk; }) (lib.attrValues host.disks);
 
   den.schema.host =
     { host, ... }:

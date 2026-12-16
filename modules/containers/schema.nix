@@ -15,9 +15,7 @@ in
 
   den.policies.host-to-containers =
     { host, ... }:
-    map (container: den.lib.policy.resolve.shared { inherit container; }) (
-      lib.attrValues host.containers
-    );
+    map (container: den.lib.policy.resolve { inherit container; }) (lib.attrValues host.containers);
 
   den.schema.host =
     { host, ... }:
