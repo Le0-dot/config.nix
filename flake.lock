@@ -532,11 +532,11 @@
         "userborn": "userborn"
       },
       "locked": {
-        "lastModified": 1796690513,
-        "narHash": "sha256-Qj+O1zwZ9IPWdmKHy8pa7q0nFGcYjjgEiG120ZhaB9M=",
+        "lastModified": 1797854761,
+        "narHash": "sha256-aTW17ZUxKk0J9M9f7+QqGsypKlb02IedwdZStdggFXA=",
         "owner": "numtide",
         "repo": "system-manager",
-        "rev": "f4fcf9d73fb25bc0ac932c4132806dfcce9d5fe6",
+        "rev": "aef0bac2638479c136c9855510e07a3c72f8c740",
         "type": "github"
       },
       "original": {
