@@ -64,7 +64,7 @@
           };
         };
         sparkyfitness-database.containerConfig = {
-          image = "docker.io/postgres:18.3-alpine@sha256:54451ecb8ab38c24c3ec123f2fd501303a3a1856a5c66e98cecf2460d5e1e9d7";
+          image = "docker.io/postgres:18.7-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5";
           pod = pods.sparkyfitness.ref;
           mounts = [
             (mountVolume {
