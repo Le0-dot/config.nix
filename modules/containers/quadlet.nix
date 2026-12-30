@@ -2,7 +2,6 @@
   den,
   lib,
   inputs,
-  self,
   ...
 }:
 {
@@ -53,24 +52,28 @@
 
   den.policies.assert-quadlet-image-digests =
     { host, ... }:
-    lib.optional (host.quadlet.enable && host.class == "nixos") (
-      den.lib.policy.include {
-        checks =
-          { pkgs, ... }:
+    lib.optional host.quadlet.enable (
+      den.lib.policy.provide {
+        class = host.class;
+        module =
+          { config, ... }:
           let
-            containers = self.nixosConfigurations.${host.name}.config.virtualisation.quadlet.containers;
             isPinned = image: builtins.match ".+:[^@/]+@sha256:[a-f0-9]{64}" image != null;
-            unpinned = lib.filterAttrs (_: container: !isPinned container.containerConfig.image) containers;
+            unpinned = lib.filterAttrs (
+              _: container: !isPinned container.containerConfig.image
+            ) config.virtualisation.quadlet.containers;
           in
           {
-            "assert-${host.name}-quadlet-image-digests" =
-              lib.throwIf (unpinned != { })
-                "${host.name}: quadlet container images must be pinned as name:tag@sha256:<digest>, unpinned: ${
+            assertions = [
+              {
+                assertion = unpinned == { };
+                message = "quadlet container images must be pinned as name:tag@sha256:<digest>, unpinned: ${
                   lib.concatStringsSep ", " (
                     lib.mapAttrsToList (name: container: "${name} (${container.containerConfig.image})") unpinned
                   )
-                }"
-                (pkgs.runCommand "assert-${host.name}-quadlet-image-digests" { } "touch $out");
+                }";
+              }
+            ];
           };
       }
     );
