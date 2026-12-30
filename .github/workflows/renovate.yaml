@@ -1,5 +1,7 @@
 name: "Run Renovate"
 on:
+  push:
+    branches: [renovate]
   schedule:
   - cron: "0 0 * * *"
   workflow_dispatch: {}
@@ -13,8 +15,15 @@ jobs:
       uses: renovatebot/github-action@6207c0d561960041bfbfef7521f6603c895b286a # v48.0.4
       with:
         token: ${{ secrets.RENOVATE_TOKEN }}
+        configurationFile: renovate.json # TEMPORARY
       env:
         RENOVATE_REPOSITORIES: ${{ github.repository }}
         RENOVATE_ONBOARDING: "false"
         RENOVATE_ALLOWED_COMMANDS: '["^nix flake update [A-Za-z0-9_-]+$"]'
         RENOVATE_CUSTOM_ENV_VARIABLES: '{"NIX_CONFIG": "experimental-features = nix-command flakes\naccess-tokens = github.com=${{ secrets.RENOVATE_TOKEN }}"}'
+        # TEMPORARY: test from the renovate branch, revert before merging
+        RENOVATE_BASE_BRANCH_PATTERNS: renovate
+        RENOVATE_REQUIRE_CONFIG: optional
+        RENOVATE_BRANCH_PREFIX: renovate-test/
+        RENOVATE_DRY_RUN: full
+        LOG_LEVEL: debug
