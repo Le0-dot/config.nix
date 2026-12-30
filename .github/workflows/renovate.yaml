@@ -24,3 +24,4 @@ jobs:
         RENOVATE_REQUIRE_CONFIG: optional
         RENOVATE_BRANCH_PREFIX: renovate-test/
         RENOVATE_DRY_RUN: full
+        LOG_LEVEL: debug # TEMPORARY
