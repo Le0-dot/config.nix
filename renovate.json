@@ -1,0 +1,29 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "gitAuthor": "Renovate Bot <renovate@users.noreply.github.com>",
+  "minimumReleaseAge": "7 days",
+  "prHourlyLimit": 0,
+  "dependencyDashboard": { "enabled": false },
+  "nix": { "enabled": true },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Container images declared in modules/aspects/containers/*.nix",
+      "managerFilePatterns": ["/^modules/aspects/containers/.+\\.nix$/"],
+      "matchStrings": [
+        "image\\s*=\\s*\"(?<depName>[^:\"@]+):(?<currentValue>[^@\"]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?\""
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Never auto-propose major bumps of stateful databases",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/postgres$/", "/redis$/", "/valkey$/"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}
