@@ -29,7 +29,7 @@
         };
       };
       containers.radarr-main.containerConfig = {
-        image = "ghcr.io/linuxserver/radarr:6.0.4@sha256:c8a55bd83672d3b63dc20edf325277ce7dc3b69d4400568cc5bbc9e6a227ebf4";
+        image = "ghcr.io/linuxserver/radarr:6.4.4@sha256:7a20f20de63706eee2ff6e4ac1f989a70c961f456aa47ccb6c78f2bb7657d9ae";
         pod = pods.radarr.ref;
         mounts = [
           (mountVolume {
