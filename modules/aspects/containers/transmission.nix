@@ -35,7 +35,7 @@
         };
       };
       containers.transmission-main.containerConfig = {
-        image = "ghcr.io/linuxserver/transmission:4.0.6@sha256:452310cb020c036d293e879698097acb6cc653db2676610bf8e3b58a3f4d2af5";
+        image = "ghcr.io/linuxserver/transmission:4.1.5@sha256:53e08c2847a9208e8b94c554d92c115b1b4f0c72a74918b980ed8e6b1471ed62";
         pod = pods.transmission.ref;
         mounts = [
           (mountVolume {
