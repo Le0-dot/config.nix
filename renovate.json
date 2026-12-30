@@ -10,8 +10,8 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Container images declared in modules/aspects/containers/*.nix",
-      "managerFilePatterns": ["/^modules/aspects/containers/.+\\.nix$/"],
+      "description": "Container images declared in nix files",
+      "managerFilePatterns": ["/\\.nix$/"],
       "matchStrings": [
         "image\\s*=\\s*\"(?<depName>[^:\"@]+):(?<currentValue>[^@\"]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?\""
       ],

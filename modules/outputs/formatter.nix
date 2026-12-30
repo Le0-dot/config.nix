@@ -5,6 +5,7 @@
       formatter = pkgs.treefmt.withConfig {
         runtimeInputs = [
           pkgs.nixfmt
+          pkgs.biome
           pkgs.deadnix
           pkgs.kdePackages.qtdeclarative
         ];
@@ -24,6 +25,16 @@
                 "--no-lambda-pattern-names"
               ];
               includes = [ "*.nix" ];
+            };
+            biome = {
+              command = "biome";
+              options = [
+                "format"
+                "--write"
+                "--indent-style=space"
+                "--indent-width=2"
+              ];
+              includes = [ "*.json" ];
             };
             qmlformat = {
               command = "qmlformat";
