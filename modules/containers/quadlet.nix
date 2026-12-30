@@ -81,10 +81,12 @@
   den.schema.host = { host, ... }: {
     options.quadlet = {
       enable = lib.mkOption {
-        description = "Whether to enable quadlet on this host.";
+        description = "Whether to enable quadlet on this host. Only NixOS hosts are supported.";
         type = lib.types.bool;
-        defaultText = lib.literalExpression ''any container of the host has class "quadlet"'';
-        default = lib.any (container: container.class == "quadlet") (lib.attrValues host.containers);
+        defaultText = lib.literalExpression ''host.class == "nixos" and any container of the host has class "quadlet"'';
+        default =
+          host.class == "nixos"
+          && lib.any (container: container.class == "quadlet") (lib.attrValues host.containers);
       };
       module = lib.mkOption {
         description = "quadlet-nix module to import on this host.";
