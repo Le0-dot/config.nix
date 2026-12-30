@@ -17,6 +17,19 @@ in
     { host, ... }:
     map (container: den.lib.policy.resolve { inherit container; }) (lib.attrValues host.containers);
 
+  den.policies.container-nixos-to-host =
+    { container, host, ... }:
+    lib.optional (host.class == "nixos") (
+      den.lib.policy.route {
+        fromClass = "nixos";
+        intoClass = host.class;
+        receiver = host;
+        path = [ ];
+      }
+    );
+
+  den.schema.container.includes = [ den.policies.container-nixos-to-host ];
+
   den.schema.host =
     { host, ... }:
     {
