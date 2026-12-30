@@ -4,6 +4,7 @@
   "gitAuthor": "Renovate Bot <renovate@users.noreply.github.com>",
   "minimumReleaseAge": "7 days",
   "prHourlyLimit": 0,
+  "rebaseWhen": "behind-base-branch",
   "dependencyDashboard": { "enabled": false },
   "nix": { "enabled": true },
   "customManagers": [
