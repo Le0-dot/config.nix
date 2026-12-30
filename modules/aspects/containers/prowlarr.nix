@@ -29,7 +29,7 @@
         };
       };
       containers.prowlarr-main.containerConfig = {
-        image = "ghcr.io/linuxserver/prowlarr:2.3.0@sha256:e50f3b188a7d1771b61f395c4203e35476bd3047683508740305e830e15bacf7";
+        image = "ghcr.io/linuxserver/prowlarr:2.7.0@sha256:6660787a99b2e58203539583663c973b48979fc00ff2cb78dc0ea17429e1f6ef";
         pod = pods.prowlarr.ref;
         mounts = [
           (mountVolume {
