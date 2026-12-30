@@ -6,8 +6,7 @@
     ":automergeMinor",
     ":automergePr",
     ":disableDependencyDashboard",
-    ":disableRateLimiting",
-    ":separateMultipleMajorReleases"
+    ":disableRateLimiting"
   ],
   "gitAuthor": "Renovate Bot <renovate@users.noreply.github.com>",
   "automergeStrategy": "squash",
