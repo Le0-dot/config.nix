@@ -46,7 +46,7 @@
           };
         };
         paperless-ngx-redis.containerConfig = {
-          image = "docker.io/redis:8.4.0@sha256:c22af04bb576503bf16b3e34a1fd2fd82de0f765afd866d2e380145e0af30d78";
+          image = "docker.io/redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71";
           pod = pods.paperless-ngx.ref;
           mounts = [
             (mountVolume {
