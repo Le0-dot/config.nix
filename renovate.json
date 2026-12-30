@@ -1,18 +1,23 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended",
-    "helpers:pinGitHubActionDigests",
-    ":disableDependencyDashboard"
+    "config:best-practices",
+    ":assignAndReview(Le0-dot)",
+    ":automergeMinor",
+    ":automergePr",
+    ":disableDependencyDashboard",
+    ":disableRateLimiting",
+    ":separateMultipleMajorReleases"
   ],
   "gitAuthor": "Renovate Bot <renovate@users.noreply.github.com>",
+  "automergeStrategy": "squash",
   "minimumReleaseAge": "7 days",
   "minimumReleaseAgeBehaviour": "timestamp-optional",
-  "prHourlyLimit": 0,
   "rebaseWhen": "behind-base-branch",
-  "nix": { "enabled": true },
+  "nix": {
+    "enabled": true
+  },
   "lockFileMaintenance": {
-    "enabled": true,
     "schedule": ["before 8am on monday"]
   },
   "customManagers": [
