@@ -7,6 +7,10 @@
   "rebaseWhen": "behind-base-branch",
   "dependencyDashboard": { "enabled": false },
   "nix": { "enabled": true },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 8am on monday"]
+  },
   "customManagers": [
     {
       "customType": "regex",
