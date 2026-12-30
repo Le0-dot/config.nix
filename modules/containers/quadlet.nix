@@ -40,15 +40,19 @@
 
   den.policies.quadlet-module =
     { host, ... }:
-    lib.optional host.quadlet.enable (
-      den.lib.policy.provide {
-        class = host.class;
-        module = {
-          key = "den:quadlet-host-module";
-          imports = [ host.quadlet.module ];
-        };
-      }
-    );
+    lib.throwIf (host.quadlet.enable && host.class != "nixos")
+      "${host.name}: quadlet is only supported on nixos hosts, but its class is ${host.class}"
+      (
+        lib.optional host.quadlet.enable (
+          den.lib.policy.provide {
+            class = host.class;
+            module = {
+              key = "den:quadlet-host-module";
+              imports = [ host.quadlet.module ];
+            };
+          }
+        )
+      );
 
   den.policies.assert-quadlet-image-digests =
     { host, ... }:
@@ -83,10 +87,8 @@
       enable = lib.mkOption {
         description = "Whether to enable quadlet on this host. Only NixOS hosts are supported.";
         type = lib.types.bool;
-        defaultText = lib.literalExpression ''host.class == "nixos" and any container of the host has class "quadlet"'';
-        default =
-          host.class == "nixos"
-          && lib.any (container: container.class == "quadlet") (lib.attrValues host.containers);
+        defaultText = lib.literalExpression ''any container of the host has class "quadlet"'';
+        default = lib.any (container: container.class == "quadlet") (lib.attrValues host.containers);
       };
       module = lib.mkOption {
         description = "quadlet-nix module to import on this host.";
