@@ -2,6 +2,7 @@
   den,
   lib,
   inputs,
+  self,
   ...
 }:
 {
@@ -40,20 +41,48 @@
 
   den.policies.quadlet-module =
     { host, ... }:
+    lib.throwIf (host.quadlet.enable && host.class != "nixos")
+      "${host.name}: quadlet is only supported on nixos hosts, but its class is ${host.class}"
+      (
+        lib.optional host.quadlet.enable (
+          den.lib.policy.provide {
+            class = host.class;
+            module = {
+              key = "den:quadlet-host-module";
+              imports = [ host.quadlet.module ];
+            };
+          }
+        )
+      );
+
+  den.policies.assert-quadlet-image-digests =
+    { host, ... }:
     lib.optional host.quadlet.enable (
-      den.lib.policy.provide {
-        class = host.class;
-        module = {
-          key = "den:quadlet-host-module";
-          imports = [ host.quadlet.module ];
-        };
+      den.lib.policy.include {
+        checks =
+          { pkgs, ... }:
+          let
+            containers = self.nixosConfigurations.${host.name}.config.virtualisation.quadlet.containers;
+            isPinned = image: builtins.match ".+:[^@/]+@sha256:[a-f0-9]{64}" image != null;
+            unpinned = lib.filterAttrs (_: container: !isPinned container.containerConfig.image) containers;
+          in
+          {
+            "assert-${host.name}-quadlet-image-digests" =
+              lib.throwIf (unpinned != { })
+                "${host.name}: quadlet container images must be pinned as name:tag@sha256:<digest>, unpinned: ${
+                  lib.concatStringsSep ", " (
+                    lib.mapAttrsToList (name: container: "${name} (${container.containerConfig.image})") unpinned
+                  )
+                }"
+                (pkgs.runCommand "assert-${host.name}-quadlet-image-digests" { } "touch $out");
+          };
       }
     );
 
   den.schema.host = { host, ... }: {
     options.quadlet = {
       enable = lib.mkOption {
-        description = "Whether to enable quadlet on this host.";
+        description = "Whether to enable quadlet on this host. Only NixOS hosts are supported.";
         type = lib.types.bool;
         defaultText = lib.literalExpression ''any container of the host has class "quadlet"'';
         default = lib.any (container: container.class == "quadlet") (lib.attrValues host.containers);
@@ -65,6 +94,9 @@
         default = inputs.quadlet-nix.nixosModules.quadlet;
       };
     };
-    config.includes = [ den.policies.quadlet-module ];
+    config.includes = [
+      den.policies.quadlet-module
+      den.policies.assert-quadlet-image-digests
+    ];
   };
 }

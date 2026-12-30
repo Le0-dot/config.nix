@@ -24,7 +24,7 @@
         subvol = "containers/baikal/active";
       };
       containers.baikal-main.containerConfig = {
-        image = "docker.io/ckulka/baikal:0.10.1-nginx";
+        image = "docker.io/ckulka/baikal:0.10.1-nginx@sha256:434bdd162247cc6aa6f878c9b4dce6216e39e79526b980453b13812d5f8ebf4b";
         pod = pods.baikal.ref;
         mounts = [
           (mountVolume {

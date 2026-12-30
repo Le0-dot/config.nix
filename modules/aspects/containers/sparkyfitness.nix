@@ -26,7 +26,7 @@
       };
       containers = {
         sparkyfitness-frontend.containerConfig = {
-          image = "docker.io/codewithcj/sparkyfitness:latest";
+          image = "docker.io/codewithcj/sparkyfitness:latest@sha256:5678987c437a6b4eee5b1a129072f2d83c19df026b33d4d14f9c938c32e39291";
           pod = pods.sparkyfitness.ref;
           environments = {
             SPARKY_FITNESS_SERVER_HOST = "localhost";
@@ -34,7 +34,7 @@
           };
         };
         sparkyfitness-server.containerConfig = {
-          image = "docker.io/codewithcj/sparkyfitness_server:latest";
+          image = "docker.io/codewithcj/sparkyfitness_server:latest@sha256:203328fd7aaf8c50af13a0900ce5c72735749e27ec6a1173b9c1631a8fbf17c7";
           pod = pods.sparkyfitness.ref;
           mounts = [
             (mountVolume {
@@ -64,7 +64,7 @@
           };
         };
         sparkyfitness-database.containerConfig = {
-          image = "docker.io/postgres:18.3-alpine";
+          image = "docker.io/postgres:18.3-alpine@sha256:54451ecb8ab38c24c3ec123f2fd501303a3a1856a5c66e98cecf2460d5e1e9d7";
           pod = pods.sparkyfitness.ref;
           mounts = [
             (mountVolume {

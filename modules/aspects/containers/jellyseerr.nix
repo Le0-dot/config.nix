@@ -27,7 +27,7 @@
         };
       };
       containers.jellyseerr-main.containerConfig = {
-        image = "ghcr.io/fallenbagel/jellyseerr:2.7.3";
+        image = "ghcr.io/fallenbagel/jellyseerr:2.7.3@sha256:9cc9e9ee6cd5cf5a23feb45c37742ba34cfd6314d81d259cddb373a97ac92cdd";
         pod = pods.jellyseerr.ref;
         mounts = [
           (mountVolume {

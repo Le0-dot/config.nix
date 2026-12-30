@@ -32,7 +32,7 @@
         };
       };
       containers.komga-main.containerConfig = {
-        image = "docker.io/gotson/komga:1.23.6";
+        image = "docker.io/gotson/komga:1.23.6@sha256:09129eae6eff50337f039bd6e99d995126cb03226950c80e9864cbc05f10a661";
         pod = pods.komga.ref;
         mounts = [
           (mountVolume {

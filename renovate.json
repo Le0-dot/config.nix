@@ -1,0 +1,61 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:best-practices",
+    ":maintainLockFilesDisabled",
+    ":assignAndReview(Le0-dot)",
+    ":automergeMinor",
+    ":automergePr",
+    ":disableDependencyDashboard",
+    ":disableRateLimiting"
+  ],
+  "gitAuthor": "Renovate Bot <renovate@users.noreply.github.com>",
+  "automergeStrategy": "squash",
+  "minimumReleaseAge": "7 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "rebaseWhen": "behind-base-branch",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Container images declared in nix files",
+      "managerFilePatterns": ["/\\.nix$/"],
+      "matchStrings": [
+        "image\\s*=\\s*\"(?<depName>[^:\"@]+):(?<currentValue>[^@\"]+)@(?<currentDigest>sha256:[a-f0-9]{64})\""
+      ],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "jsonata",
+      "description": "Flake inputs tracked in flake.lock, one dependency per root input",
+      "fileFormat": "json",
+      "managerFilePatterns": ["/(^|/)flake\\.lock$/"],
+      "matchStrings": [
+        "$each(nodes.root.inputs, function($v, $k) { $type($v) = \"string\" ? ($n := $lookup($$.nodes, $v); $o := $n.original; $t := $n.locked.type; $channel := $t = \"tarball\" ? $match($o.url, /^https:\\/\\/(?:channels\\.nixos\\.org|nixos\\.org\\/channels)\\/([^\\/]+)\\/nixexprs\\.tar\\.(?:xz|zst)$/).groups[0]; $pkg := $t = \"github\" ? \"https://\" & ($o.host ? $o.host : \"github.com\") & \"/\" & $o.owner & \"/\" & $o.repo : $t = \"gitlab\" ? \"https://\" & ($o.host ? $o.host : \"gitlab.com\") & \"/\" & $o.owner & \"/\" & $o.repo : $t = \"git\" ? $o.url : $channel ? \"https://github.com/NixOS/nixpkgs\"; $pkg and $n.locked.rev ? { \"depName\": $k, \"packageName\": $pkg, \"currentValue\": $channel ? $channel : $o.ref, \"currentDigest\": $n.locked.rev }) })"
+      ],
+      "datasourceTemplate": "git-refs",
+      "versioningTemplate": "git"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Never auto-propose major bumps of stateful databases",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/postgres$/", "/redis$/", "/valkey$/"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Automerge flake input updates and regenerate their lock entries (narHash and the input's own inputs included) once the digest is swapped",
+      "matchManagers": ["custom.jsonata"],
+      "postUpgradeTasks": {
+        "installTools": {
+          "nix": {}
+        },
+        "commands": ["nix flake update {{{depName}}}"],
+        "fileFilters": ["flake.lock"],
+        "executionMode": "update"
+      },
+      "automerge": true
+    }
+  ]
+}

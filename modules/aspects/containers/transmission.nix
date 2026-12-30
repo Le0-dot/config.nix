@@ -35,7 +35,7 @@
         };
       };
       containers.transmission-main.containerConfig = {
-        image = "lscr.io/linuxserver/transmission:4.0.6";
+        image = "ghcr.io/linuxserver/transmission:4.0.6@sha256:452310cb020c036d293e879698097acb6cc653db2676610bf8e3b58a3f4d2af5";
         pod = pods.transmission.ref;
         mounts = [
           (mountVolume {
