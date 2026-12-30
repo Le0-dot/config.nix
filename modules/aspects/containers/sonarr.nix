@@ -29,7 +29,7 @@
         };
       };
       containers.sonarr-main.containerConfig = {
-        image = "ghcr.io/linuxserver/sonarr:4.0.16@sha256:21c1c3d52248589bb064f5adafec18cad45812d7a01d317472955eef051e619b";
+        image = "ghcr.io/linuxserver/sonarr:4.0.20@sha256:d6bac2bcea29983e4588289bfcea8264639a7f2fce5d2a71af2c4283c15e9293";
         pod = pods.sonarr.ref;
         mounts = [
           (mountVolume {
