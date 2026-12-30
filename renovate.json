@@ -2,6 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:best-practices",
+    ":maintainLockFilesDisabled",
     ":assignAndReview(Le0-dot)",
     ":automergeMinor",
     ":automergePr",
@@ -29,7 +30,7 @@
       "fileFormat": "json",
       "managerFilePatterns": ["/(^|/)flake\\.lock$/"],
       "matchStrings": [
-        "$each(nodes.root.inputs, function($v, $k) { $type($v) = \"string\" ? ($n := $lookup($$.nodes, $v); $n.locked.type = \"github\" ? { \"depName\": $k, \"packageName\": \"https://github.com/\" & $n.locked.owner & \"/\" & $n.locked.repo, \"currentValue\": $n.original.ref, \"currentDigest\": $n.locked.rev }) })"
+        "$each(nodes.root.inputs, function($v, $k) { $type($v) = \"string\" ? ($n := $lookup($$.nodes, $v); $o := $n.original; $t := $n.locked.type; $channel := $t = \"tarball\" ? $match($o.url, /^https:\\/\\/(?:channels\\.nixos\\.org|nixos\\.org\\/channels)\\/([^\\/]+)\\/nixexprs\\.tar\\.(?:xz|zst)$/).groups[0]; $pkg := $t = \"github\" ? \"https://\" & ($o.host ? $o.host : \"github.com\") & \"/\" & $o.owner & \"/\" & $o.repo : $t = \"gitlab\" ? \"https://\" & ($o.host ? $o.host : \"gitlab.com\") & \"/\" & $o.owner & \"/\" & $o.repo : $t = \"git\" ? $o.url : $channel ? \"https://github.com/NixOS/nixpkgs\"; $pkg and $n.locked.rev ? { \"depName\": $k, \"packageName\": $pkg, \"currentValue\": $channel ? $channel : $o.ref, \"currentDigest\": $n.locked.rev }) })"
       ],
       "datasourceTemplate": "git-refs",
       "versioningTemplate": "git"
@@ -44,7 +45,7 @@
       "enabled": false
     },
     {
-      "description": "Regenerate the lock entries of an updated flake input, narHash and its own inputs included",
+      "description": "Automerge flake input updates and regenerate their lock entries (narHash and the input's own inputs included) once the digest is swapped",
       "matchManagers": ["custom.jsonata"],
       "postUpgradeTasks": {
         "installTools": {
@@ -53,7 +54,8 @@
         "commands": ["nix flake update {{{depName}}}"],
         "fileFilters": ["flake.lock"],
         "executionMode": "update"
-      }
+      },
+      "automerge": true
     }
   ]
 }
