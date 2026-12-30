@@ -29,7 +29,7 @@
         };
       };
       containers.prowlarr-main.containerConfig = {
-        image = "lscr.io/linuxserver/prowlarr:2.3.0";
+        image = "lscr.io/linuxserver/prowlarr:2.3.0@sha256:e50f3b188a7d1771b61f395c4203e35476bd3047683508740305e830e15bacf7";
         pod = pods.prowlarr.ref;
         mounts = [
           (mountVolume {

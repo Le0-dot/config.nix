@@ -33,7 +33,7 @@
       };
       containers = {
         immich-main.containerConfig = {
-          image = "ghcr.io/immich-app/immich-server:release";
+          image = "ghcr.io/immich-app/immich-server:release@sha256:f77527b0defb6cb2a031913d654664096258383d80888cae77c15661b9593907";
           pod = pods.immich.ref;
           mounts = [
             (mountVolume {
@@ -54,7 +54,7 @@
           devices = [ "/dev/dri" ];
         };
         immich-machine-learning.containerConfig = {
-          image = "ghcr.io/immich-app/immich-machine-learning:release";
+          image = "ghcr.io/immich-app/immich-machine-learning:release@sha256:0d8d2f2fcb6da353f4b1ed033300f96748b4a22153bea0d7c47f95053637ccc5";
           pod = pods.immich.ref;
           mounts = [
             (mountVolume {

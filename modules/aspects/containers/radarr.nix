@@ -29,7 +29,7 @@
         };
       };
       containers.radarr-main.containerConfig = {
-        image = "lscr.io/linuxserver/radarr:6.0.4";
+        image = "lscr.io/linuxserver/radarr:6.0.4@sha256:c8a55bd83672d3b63dc20edf325277ce7dc3b69d4400568cc5bbc9e6a227ebf4";
         pod = pods.radarr.ref;
         mounts = [
           (mountVolume {
