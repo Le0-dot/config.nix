@@ -16,9 +16,6 @@
   "nix": {
     "enabled": true
   },
-  "lockFileMaintenance": {
-    "schedule": ["before 8am on monday"]
-  },
   "customManagers": [
     {
       "customType": "regex",
