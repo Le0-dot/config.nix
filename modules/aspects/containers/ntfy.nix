@@ -25,7 +25,7 @@
         subvol = "containers/ntfy/active";
       };
       containers.ntfy-main.containerConfig = {
-        image = "docker.io/binwiederhier/ntfy:latest@sha256:d8d5029228fea8cbb61feb0b1e1cc83d4efbf883912adf2c89faeb76cc8ea757";
+        image = "docker.io/binwiederhier/ntfy:v2.41.0@sha256:08ef0c00ff7d0d6b2bbd706944fdd3e0da30f317905426ffbc76c3d73d33cb90";
         exec = [ "serve" ];
         pod = pods.ntfy.ref;
         environments = {
