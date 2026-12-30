@@ -61,7 +61,7 @@ in
           subvol = "containers/adguardhome/active";
         };
         containers.adguardhome-main.containerConfig = {
-          image = "docker.io/adguard/adguardhome:v0.107.71@sha256:92929135ced2554aaf94706f766a98ad348f211df61b0704e2db7e8498cc00b7";
+          image = "docker.io/adguard/adguardhome:v0.107.80@sha256:e2e1b48c832f7705be915873f95de0d5114de573736441d7f2923a8a6293027c";
           pod = pods.adguardhome.ref;
           mounts = [
             (mountVolume {
