@@ -39,7 +39,7 @@
         };
       };
       containers.jellyfin-main.containerConfig = {
-        image = "docker.io/jellyfin/jellyfin:12.0@sha256:baba630419915985442f315f08b0cf46d9f4c8a0cc4bd38e94a6d35751dd5ef5";
+        image = "docker.io/jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771";
         pod = pods.jellyfin.ref;
         mounts = [
           (mountVolume {
