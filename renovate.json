@@ -13,7 +13,7 @@
   "nix": { "enabled": true },
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["at any time"]
+    "schedule": ["before 8am on monday"]
   },
   "customManagers": [
     {
