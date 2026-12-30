@@ -13,9 +13,6 @@
   "minimumReleaseAge": "7 days",
   "minimumReleaseAgeBehaviour": "timestamp-optional",
   "rebaseWhen": "behind-base-branch",
-  "nix": {
-    "enabled": true
-  },
   "customManagers": [
     {
       "customType": "regex",
@@ -25,6 +22,17 @@
         "image\\s*=\\s*\"(?<depName>[^:\"@]+):(?<currentValue>[^@\"]+)@(?<currentDigest>sha256:[a-f0-9]{64})\""
       ],
       "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "jsonata",
+      "description": "Flake inputs tracked in flake.lock, one dependency per root input",
+      "fileFormat": "json",
+      "managerFilePatterns": ["/(^|/)flake\\.lock$/"],
+      "matchStrings": [
+        "$each(nodes.root.inputs, function($v, $k) { $type($v) = \"string\" ? ($n := $lookup($$.nodes, $v); $n.locked.type = \"github\" ? { \"depName\": $k, \"packageName\": \"https://github.com/\" & $n.locked.owner & \"/\" & $n.locked.repo, \"currentValue\": $n.original.ref, \"currentDigest\": $n.locked.rev }) })"
+      ],
+      "datasourceTemplate": "git-refs",
+      "versioningTemplate": "git"
     }
   ],
   "packageRules": [
@@ -34,6 +42,18 @@
       "matchPackageNames": ["/postgres$/", "/redis$/", "/valkey$/"],
       "matchUpdateTypes": ["major"],
       "enabled": false
+    },
+    {
+      "description": "Regenerate the lock entries of an updated flake input, narHash and its own inputs included",
+      "matchManagers": ["custom.jsonata"],
+      "postUpgradeTasks": {
+        "installTools": {
+          "nix": {}
+        },
+        "commands": ["nix flake update {{{depName}}}"],
+        "fileFilters": ["flake.lock"],
+        "executionMode": "update"
+      }
     }
   ]
 }
