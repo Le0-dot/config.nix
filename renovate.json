@@ -7,6 +7,7 @@
   ],
   "gitAuthor": "Renovate Bot <renovate@users.noreply.github.com>",
   "minimumReleaseAge": "7 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
   "prHourlyLimit": 0,
   "rebaseWhen": "behind-base-branch",
   "nix": { "enabled": true },
