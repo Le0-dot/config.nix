@@ -1,3 +1,5 @@
+# TODO: Jellyseerr is deprecated and 2.7.3 cannot log in to Jellyfin 12.x (legacy authorization is off).
+# Migrate to Seerr, then re-enable this service in modules/infra.nix. Data is in the containers/jellyseerr/active subvolume.
 { self, ... }:
 {
   den.aspects.jellyseerr.quadlet =

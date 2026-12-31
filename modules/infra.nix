@@ -17,7 +17,6 @@
         homeassistant.class = "quadlet";
         immich.class = "quadlet";
         jellyfin.class = "quadlet";
-        jellyseerr.class = "quadlet";
         komga.class = "quadlet";
         ntfy.class = "quadlet";
         paperless-ngx.class = "quadlet";
