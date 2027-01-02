@@ -30,7 +30,7 @@
         };
       };
       containers.audiobookshelf-main.containerConfig = {
-        image = "ghcr.io/advplyr/audiobookshelf:2.39.0@sha256:2a75a62a6f03133ec03a9464f925269fb97c9ccc2d044a469641d79297cf10ed";
+        image = "ghcr.io/advplyr/audiobookshelf:3.0.1@sha256:75bb72d40f0bc36791f24c3a1aef95cd4ddab3e1e39ad5eab9ea4fca91a9ef69";
         pod = pods.audiobookshelf.ref;
         mounts = [
           (mountVolume {
