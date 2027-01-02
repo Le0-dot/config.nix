@@ -22,6 +22,7 @@
         paperless-ngx.class = "quadlet";
         prowlarr.class = "quadlet";
         radarr.class = "quadlet";
+        seerr.class = "quadlet";
         sonarr.class = "quadlet";
         sparkyfitness.class = "quadlet";
         transmission.class = "quadlet";
